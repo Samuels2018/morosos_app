@@ -4,12 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
-    tags: [ 'v*' ]
-    paths:
-      - '**'
   pull_request:
-    paths:
-      - '**'
 
 permissions:
   contents: write
@@ -58,9 +53,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish GitHub Release (on tag)
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish automatic GitHub Release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: GeneradorReportesMorosos v1.0.${{ github.run_number }}
           files: GeneradorReportesMorosos-Windows.zip
           generate_release_notes: true
+          make_latest: true

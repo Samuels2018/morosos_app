@@ -70,3 +70,11 @@ Este proyecto incluye un workflow de GitHub Actions en `.github/workflows/build-
 3. El usuario final solo descarga ese ZIP y abre el `.exe`.
 
 > El ZIP incluye el ejecutable y un `LEEME_USUARIO.txt` con instrucciones simples.
+
+## Releases automáticos (versionado)
+
+El workflow publica un Release automáticamente en cada push a `main/master` (o ejecución manual), con un tag/versionado incremental:
+- `v1.0.<run_number>` (ej. `v1.0.12`)
+
+Cada Release incluye el ZIP `GeneradorReportesMorosos-Windows.zip` listo para descargar.  
+No hay que crear tags manualmente.
