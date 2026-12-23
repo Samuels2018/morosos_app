@@ -120,13 +120,17 @@ def test_generate_reports_creates_outputs(tmp_path: Path):
 
     wb = openpyxl.load_workbook(res.cartelera_xlsx)
     ws = wb.active
-    assert ws["F2"].value == "Cartelera de morosos horizontal en dólares"
+    # Title moved to C2 for better readability in the redesigned layout
+    assert ws["C2"].value == "Cartelera de morosos horizontal en dólares"
     assert ws["C8"].value == "Código"
     assert ws["D8"].value == "Nombre"
     headers = [ws.cell(row=8, column=c).value for c in range(1, 20)]
     assert "Julio" in headers
     assert "Diciembre" in headers
     assert "Total" in headers
+    # Readability checks
+    assert ws["C2"].font.size >= 16
+    assert ws.row_dimensions[8].height >= 24
 
     total_label_found = False
     for row in ws.iter_rows(min_row=1, max_row=ws.max_row):
