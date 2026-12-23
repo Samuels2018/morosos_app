@@ -7,7 +7,7 @@ import traceback
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Qt, QThread, Signal
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import (
     QApplication,
     QFileDialog,
@@ -443,9 +443,30 @@ class MainWindow(QMainWindow):
             subprocess.Popen(["xdg-open", str(path)])
 
 
+def _resource_path(*parts: str) -> Path:
+    """Resolve resource path both in dev and in PyInstaller-frozen builds."""
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    return base.joinpath(*parts)
+
+
+def _app_icon() -> QIcon:
+    icon_path = _resource_path("assets", "app_icon.ico")
+    if icon_path.exists():
+        return QIcon(str(icon_path))
+    png_path = _resource_path("assets", "app_icon.png")
+    if png_path.exists():
+        return QIcon(str(png_path))
+    return QIcon()
+
+
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+    icon = _app_icon()
+    if not icon.isNull():
+        app.setWindowIcon(icon)
     w = MainWindow()
+    if not icon.isNull():
+        w.setWindowIcon(icon)
     w.show()
     sys.exit(app.exec())

@@ -8,7 +8,7 @@ if errorlevel 1 exit /b 1
 python -m pip install -r requirements.txt pyinstaller
 if errorlevel 1 exit /b 1
 
-pyinstaller --noconfirm --clean --onefile --windowed --name "GeneradorReportesMorosos" main.py
+pyinstaller --noconfirm --clean --onefile --windowed --name "GeneradorReportesMorosos" --icon "assets\app_icon.ico" --add-data "assets\app_icon.ico;assets" --add-data "assets\app_icon.png;assets" main.py
 if errorlevel 1 exit /b 1
 
 echo.
