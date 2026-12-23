@@ -1,0 +1,20 @@
+GENERADOR DE REPORTES DE MOROSOS
+================================
+
+Qué hace:
+- Usted selecciona el archivo Excel base "efectos por cobrar al DDMMYYYY.xlsx".
+- La aplicación genera automáticamente 2 reportes dentro de una carpeta nueva:
+  1) Cartelera de morosos horizontal en dólares (Excel)
+  2) EFECTOS POR COBRAR (PDF)
+
+Cómo usar (Windows):
+1. Doble clic en "GeneradorReportesMorosos.exe".
+2. Pulse "Buscar..." y seleccione el reporte base (.xlsx).
+3. (Opcional) Elija la carpeta de salida.
+4. Pulse "Generar reportes".
+5. Al terminar, pulse "Abrir carpeta de salida" para ver los archivos.
+
+Notas:
+- Cada vez que genera reportes se crea una carpeta nueva (no se sobrescriben los anteriores).
+- No necesita instalar Python ni prender servidores.
+- Si Windows SmartScreen muestra un aviso, elija "Más información" -> "Ejecutar de todas formas" (común en ejecutables internos).
